@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SARY — кофе, завтраки и свежая выпечка. Демонстрационный сайт кофейни в Бишкеке.">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>SARY — кофе и завтраки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --white: #fbfaf7;
+      --ink: #22251f;
+      --muted: #77786f;
+      --line: #dedbd2;
+      --olive: #596247;
+      --olive-dark: #414a34;
+      --clay: #a65d43;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', 'Manrope', Arial, sans-serif;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .demo-strip { min-height: 34px; display: flex; justify-content: center; align-items: center; padding: 7px 18px; background: var(--ink); color: #f4f1e9; font-size: 10px; letter-spacing: .11em; text-align: center; text-transform: uppercase; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,241,233,.96); border-bottom: 1px solid var(--line); }
+    .container { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: 23px; font-weight: 800; letter-spacing: .18em; }
+    .logo-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--serif); font-size: 17px; font-weight: 400; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 36px; color: #595b53; font-size: 12px; }
+    .nav-links a { transition: color .18s ease; }
+    .nav-links a:hover { color: var(--clay); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-hours { color: var(--muted); font-size: 11px; }
+    .nav-cta, .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 21px; border: 1px solid var(--ink); background: var(--ink); color: white; font-size: 11px; font-weight: 600; letter-spacing: .02em; transition: background .18s, border-color .18s, transform .18s; }
+    .nav-cta:hover, .button:hover { background: var(--olive); border-color: var(--olive); transform: translateY(-1px); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 25px; cursor: pointer; }
+
+    .hero { padding: 58px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 66px; align-items: center; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--clay); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow:before { content: ''; width: 24px; height: 1px; background: currentColor; }
+    h1 { max-width: 600px; margin: 25px 0 21px; font-family: var(--serif); font-size: clamp(58px, 6vw, 82px); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
+    h1 span { color: var(--olive); font-style: italic; }
+    .hero-copy { max-width: 390px; color: #66675f; font-size: 14px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 29px; }
+    .quiet-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 11px; font-weight: 600; }
+    .quiet-link span { font-size: 17px; transition: transform .18s; }
+    .quiet-link:hover span { transform: translateX(4px); }
+    .hero-notes { display: flex; gap: 28px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .hero-note strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 400; }
+    .hero-note small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-photo { position: relative; min-height: 540px; overflow: hidden; background: #d5d0c5; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+    .photo-caption { position: absolute; right: 18px; bottom: 18px; max-width: 220px; padding: 13px 16px; background: var(--white); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+
+    .menu-section { padding: 82px 0 91px; background: var(--white); }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 35px; }
+    .section-label { color: var(--clay); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(42px, 4.7vw, 60px); font-weight: 400; line-height: 1.02; letter-spacing: -.05em; }
+    .section-intro { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .menu-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+    .menu-list { border-top: 1px solid var(--line); }
+    .menu-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .dish-name { font-family: var(--serif); font-size: 22px; }
+    .dish-description { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .dish-price { white-space: nowrap; color: var(--olive-dark); font-size: 12px; font-weight: 700; }
+    .menu-photo { min-height: 440px; position: relative; overflow: hidden; background: #d7c9b8; }
+    .menu-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .menu-photo-note { position: absolute; left: 16px; bottom: 16px; padding: 11px 14px; background: var(--paper); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+    .about-section { padding: 92px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr .95fr; gap: 78px; align-items: center; }
+    .about-photo { min-height: 450px; position: relative; overflow: hidden; background: #c9c4b8; }
+    .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .about-copy { max-width: 490px; }
+    .about-copy h2 { margin-bottom: 22px; }
+    .about-copy p { color: #696a62; font-size: 13px; line-height: 1.95; }
+    .about-copy .button { margin-top: 17px; }
+
+    .quote-section { padding: 66px 0; background: var(--olive-dark); color: var(--white); }
+    .quote-inner { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .quote-text { max-width: 700px; margin: 0; font-family: var(--serif); font-size: clamp(29px, 4vw, 46px); line-height: 1.2; font-weight: 400; letter-spacing: -.025em; }
+    .quote-byline { flex: 0 0 190px; color: #d3d5c9; font-size: 10px; line-height: 1.7; letter-spacing: .1em; text-transform: uppercase; }
+
+    .visit-section { padding: 88px 0 96px; }
+    .visit-head { margin-bottom: 31px; }
+    .visit-grid { display: grid; grid-template-columns: 1.15fr .85fr; background: #e8e5dc; }
+    .visit-main { padding: 48px 52px; }
+    .visit-main h2 { max-width: 520px; }
+    .visit-main p { max-width: 400px; margin: 18px 0 25px; color: #696a62; font-size: 12px; line-height: 1.8; }
+    .visit-details { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 47px 48px; background: var(--olive); color: white; }
+    .detail-label { display: block; margin-bottom: 7px; color: #d3d8cb; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .detail-value { font-family: var(--serif); font-size: 20px; line-height: 1.4; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 10px; }
+    .footer-logo { color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+
+    @media (max-width: 850px) {
+      .container { width: min(100% - 40px, 640px); }
+      .nav { min-height: 68px; }
+      .nav-hours, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 19px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 43px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-photo { min-height: 470px; }
+      .menu-section, .about-section, .visit-section { padding-top: 68px; padding-bottom: 72px; }
+      .section-top { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .menu-layout { grid-template-columns: 1fr; gap: 28px; }
+      .menu-photo { min-height: 360px; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-photo { min-height: 370px; }
+      .quote-inner { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .quote-byline { flex-basis: auto; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-main, .visit-details { padding: 34px 29px; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .demo-strip { font-size: 8px; letter-spacing: .08em; }
+      .logo { font-size: 20px; }
+      h1 { font-size: 57px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .hero-notes { gap: 18px; margin-top: 35px; }
+      .hero-note strong { font-size: 18px; }
+      .hero-photo { min-height: 370px; }
+      .dish-name { font-size: 19px; }
+      .menu-photo { min-height: 300px; }
+      .about-photo { min-height: 310px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">Концепт сайта кофейни · Бишкек · демонстрационный макет</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="SARY — на главную"><span class="logo-mark">S</span><span>SARY</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О кофейне</a>
+        <a href="#visit">Как найти</a>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-hours">Каждый день · 08:00–22:00</span>
+        <a class="nav-cta" href="#visit">Контакты</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Кофе, завтраки и выпечка</div>
+          <h1>Начните день<br>немного <span>вкуснее.</span></h1>
+          <p class="hero-copy">Кофейня для тех, кто любит хороший кофе, тёплую выпечку и пару спокойных минут до начала большого дня.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Посмотреть меню</a>
+            <a class="quiet-link" href="#about">Познакомиться <span>↗</span></a>
+          </div>
+          <div class="hero-notes">
+            <div class="hero-note"><strong>08:00</strong><small>Открываемся</small></div>
+            <div class="hero-note"><strong>7 дней</strong><small>Каждую неделю</small></div>
+            <div class="hero-note"><strong>Fresh</strong><small>Выпечка каждый день</small></div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1500&q=85" alt="Чашка свежесваренного кофе на столе" fetchpriority="high">
+          <div class="photo-caption">Хороший кофе —<br>хорошее начало.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-top">
+          <div><div class="section-label">В меню SARY</div><h2>Любимое<br>на каждый день.</h2></div>
+          <p class="section-intro">Без лишнего. Классические кофейные напитки, несколько сытных завтраков и выпечка, которую приятно взять с собой.</p>
+        </div>
+        <div class="menu-layout">
+          <div class="menu-list">
+            <div class="menu-row"><div><div class="dish-name">Капучино</div><div class="dish-description">Эспрессо, молоко и мягкая молочная пена</div></div><div class="dish-price">от 180 сом</div></div>
+            <div class="menu-row"><div><div class="dish-name">Латте</div><div class="dish-description">Нежный молочный кофе на каждый день</div></div><div class="dish-price">от 200 сом</div></div>
+            <div class="menu-row"><div><div class="dish-name">Завтрак SARY</div><div class="dish-description">Яйца, тост, свежие овощи и соус</div></div><div class="dish-price">от 390 сом</div></div>
+            <div class="menu-row"><div><div class="dish-name">Круассан</div><div class="dish-description">Слоёная выпечка с хрустящей корочкой</div></div><div class="dish-price">от 160 сом</div></div>
+            <div class="menu-row"><div><div class="dish-name">Чизкейк</div><div class="dish-description">Нежный сливочный десерт к кофе</div></div><div class="dish-price">от 250 сом</div></div>
+          </div>
+          <div class="menu-photo">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=85" alt="Свежая выпечка на подносе" loading="lazy">
+            <div class="menu-photo-note">Свежая выпечка каждый день</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1300&q=85" alt="Светлый интерьер небольшой кофейни" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <div class="section-label">Немного о нас</div>
+          <h2>Своё место<br>в ритме города.</h2>
+          <p>SARY — небольшая городская кофейня, куда можно заглянуть перед работой, встретиться с друзьями или ненадолго спрятаться от суеты.</p>
+          <p>Мы верим в простые вещи: хороший зерновой кофе, свежие продукты, внимательный сервис и пространство, в котором комфортно оставаться.</p>
+          <a class="button" href="#visit">Заглянуть к нам</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container quote-inner">
+        <p class="quote-text">«Не нужно особого повода, чтобы сделать паузу и выпить хороший кофе».</p>
+        <div class="quote-byline">SARY coffee<br>Ваше место на каждый день</div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="visit">
+      <div class="container">
+        <div class="visit-head"><div class="section-label">Ждём в гости</div><h2>До встречи за кофе.</h2></div>
+        <div class="visit-grid">
+          <div class="visit-main">
+            <h2>Загляните<br>по дороге.</h2>
+            <p>Забегайте на кофе с собой или оставайтесь на завтрак. Будем рады видеть вас в SARY.</p>
+            <a class="button" href="mailto:hello@example.com">Связаться с нами</a>
+          </div>
+          <div class="visit-details">
+            <div><span class="detail-label">Адрес · заменить на настоящий</span><div class="detail-value">Бишкек, ваша улица и номер дома</div></div>
+            <div><span class="detail-label">Часы работы · пример</span><div class="detail-value">Ежедневно<br>08:00–22:00</div></div>
+            <div><span class="detail-label">Телефон · заменить</span><div class="detail-value">+996 XXX XX XX XX</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">SARY · COFFEE</span>
+      <span>Демонстрационный сайт · Бишкек</span>
+      <span>© <span id="year">2026</span> SARY</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+      menuToggle.setAttribute('aria-label', opened ? 'Закрыть меню' : 'Открыть меню');
+      menuToggle.textContent = opened ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
